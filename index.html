@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>FDE Discovery Lab | Enterprise IT Service Desk</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div><strong>FDE DISCOVERY LAB</strong><small>Enterprise IT Service Desk</small></div>
+    </div>
+    <div class="scenario-chip"><span class="pulse"></span> SIMULATED CUSTOMER ENGAGEMENT</div>
+    <nav id="mainNav" aria-label="Workshop navigation">
+      <button class="nav-item active" data-page="welcome"><span class="nav-num">00</span><span>Briefing</span><span class="nav-check"></span></button>
+      <button class="nav-item" data-page="stakeholders"><span class="nav-num">01</span><span>Stakeholder map</span><span class="nav-check"></span></button>
+      <button class="nav-item" data-page="discovery"><span class="nav-num">02</span><span>Customer discovery</span><span class="nav-check"></span></button>
+      <button class="nav-item" data-page="rootcause"><span class="nav-num">03</span><span>Pain points & causes</span><span class="nav-check"></span></button>
+      <button class="nav-item" data-page="framing"><span class="nav-num">04</span><span>Problem framing</span><span class="nav-check"></span></button>
+      <button class="nav-item" data-page="requirements"><span class="nav-num">05</span><span>Journey & requirements</span><span class="nav-check"></span></button>
+      <button class="nav-item" data-page="mvp"><span class="nav-num">06</span><span>Scope & MVP</span><span class="nav-check"></span></button>
+      <button class="nav-item" data-page="summary"><span class="nav-num">07</span><span>Discovery pack</span><span class="nav-check"></span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="progress-label"><span>Workshop progress</span><strong id="progressText">0%</strong></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <button class="reset-link" id="resetBtn">↻ Reset workshop</button>
+      <div class="offline-note"><span>●</span> Works offline · Progress saved in this browser</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
+      <div class="crumb">FDE TRAINING <span>/</span> MODULE 02 <span>/</span> <b id="crumbTitle">BRIEFING</b></div>
+      <div class="top-actions">
+        <label class="mode-toggle"><input type="checkbox" id="trainerMode"><span class="toggle-ui"></span><span>Trainer mode</span></label>
+        <button class="top-button" id="printBtn">Print</button>
+      </div>
+    </header>
+
+    <section class="page active" id="page-welcome">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">MODULE 02 · CUSTOMER PROBLEM DISCOVERY</div>
+          <h1>Understand the problem.<br><em>Before you build.</em></h1>
+          <p class="hero-lead">Step into an FDE engagement. Discover what is really happening inside an enterprise IT service desk, then turn those findings into a clear, prioritised solution brief.</p>
+          <div class="hero-actions"><button class="primary-btn" data-go="stakeholders">Start the engagement <span>→</span></button><span class="micro-note">8 workshop pages · 6 practical activities</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="visual-core"><div class="core-icon">◎</div><strong>DISCOVER</strong><small>FRAME · VALIDATE</small></div>
+          <div class="float-card card-a"><span class="mini-dot cyan"></span> Business context</div>
+          <div class="float-card card-b"><span class="mini-dot green"></span> Root causes</div>
+          <div class="float-card card-c"><span class="mini-dot purple"></span> Requirements</div>
+        </div>
+      </div>
+      <div class="welcome-grid">
+        <article class="panel scenario-panel">
+          <div class="panel-kicker">THE CUSTOMER BRIEF</div>
+          <h2>Global Enterprise IT Services</h2>
+          <p>“Our support team spends too much time resolving repetitive employee queries. We want an AI-powered IT support application to improve resolution efficiency.”</p>
+          <div class="scenario-stats">
+            <div><strong>5,000</strong><span>employees</span></div>
+            <div><strong>24/7</strong><span>business operations</span></div>
+            <div><strong>Multiple</strong><span>support channels</span></div>
+          </div>
+        </article>
+        <article class="panel objective-panel">
+          <div class="panel-kicker">YOUR MISSION</div>
+          <h2>Act like an FDE</h2>
+          <ul class="check-list">
+            <li>Investigate before proposing.</li><li>Separate symptoms from causes.</li><li>Validate the business problem.</li><li>Define a useful first release.</li>
+          </ul>
+          <div class="callout">Do not assume that AI is the answer. Discover where it creates measurable value.</div>
+        </article>
+      </div>
+      <div class="bottom-row"><span class="muted">Suggested group size: 3–5 participants</span><span class="muted">Use the navigation to move between activities.</span></div>
+    </section>
+
+    <section class="page" id="page-stakeholders">
+      <div class="page-heading"><div><div class="eyebrow">ACTIVITY 01 · PREPARE</div><h1>Map the people around the problem.</h1><p>Place each stakeholder in the matrix based on their influence and interest.</p></div><div class="time-pill">20 MIN</div></div>
+      <div class="instruction-strip"><span class="info-icon">i</span><span>Choose a stakeholder card, then select the quadrant where they belong. You can change your choices at any time.</span></div>
+      <div class="stakeholder-layout">
+        <div class="panel stakeholder-bank"><div class="panel-head"><div><div class="panel-kicker">STAKEHOLDER POOL</div><h3>Who needs a voice?</h3></div><span class="count-badge" id="stakeholderCount">6 remaining</span></div><div id="stakeholderCards" class="stakeholder-cards"></div></div>
+        <div class="matrix-wrap">
+          <div class="axis-y">INFLUENCE <span>HIGH ↑</span></div>
+          <div class="matrix" id="stakeholderMatrix">
+            <div class="quadrant q-manage" data-quadrant="manage"><strong>MANAGE CLOSELY</strong><small>High influence · High interest</small><div class="drop-list"></div></div>
+            <div class="quadrant q-keep" data-quadrant="keep"><strong>KEEP SATISFIED</strong><small>High influence · Lower interest</small><div class="drop-list"></div></div>
+            <div class="quadrant q-inform" data-quadrant="inform"><strong>KEEP INFORMED</strong><small>Lower influence · High interest</small><div class="drop-list"></div></div>
+            <div class="quadrant q-monitor" data-quadrant="monitor"><strong>MONITOR</strong><small>Lower influence · Lower interest</small><div class="drop-list"></div></div>
+          </div>
+          <div class="axis-x">INTEREST <span>HIGH →</span></div>
+        </div>
+      </div>
+      <div class="activity-footer"><span class="muted">Tip: The Head of IT and Service Desk Manager are likely to be key decision-makers.</span><button class="secondary-btn" id="stakeholderDone">Save stakeholder map</button></div>
+      <div class="trainer-panel hidden"><strong>Trainer prompt</strong><p>Ask: Who owns the outcome? Who experiences the friction daily? Who can block access to systems or data?</p></div>
+    </section>
+
+    <section class="page" id="page-discovery">
+      <div class="page-heading"><div><div class="eyebrow">ACTIVITY 02 · DISCOVER</div><h1>Ask better questions. Find better answers.</h1><p>Interview the simulated customer. Select questions to reveal what they know.</p></div><div class="time-pill">25 MIN</div></div>
+      <div class="discovery-layout">
+        <div class="panel customer-panel">
+          <div class="customer-top"><div class="avatar">IT</div><div><strong>Head of IT Service Desk</strong><small>Customer · Global Enterprise</small></div><span class="live-tag">AVAILABLE</span></div>
+          <div class="chat-intro">“Thanks for joining. We know we need to improve IT support, but we are still working through what the real issue is.”</div>
+          <div class="response-box" id="customerResponse"><div class="response-label">CUSTOMER RESPONSE</div><p>Select a discovery question to begin the conversation.</p></div>
+          <div class="question-progress"><span id="questionCount">0 of 8 explored</span><div class="tiny-track"><div id="questionBar"></div></div></div>
+        </div>
+        <div class="panel question-panel"><div class="panel-head"><div><div class="panel-kicker">DISCOVERY QUESTION BANK</div><h3>Choose your next question</h3></div></div><div id="questionList" class="question-list"></div></div>
+      </div>
+      <div class="notes-panel panel"><div class="panel-head"><div><div class="panel-kicker">YOUR DISCOVERY NOTES</div><h3>Capture what matters</h3></div><span class="muted">Saved automatically</span></div><textarea id="discoveryNotes" placeholder="Record facts, quotes, unknowns and follow-up questions..."></textarea></div>
+      <div class="activity-footer"><span class="muted">Probe, clarify and avoid leading the customer.</span><button class="secondary-btn" id="discoveryDone">Save discovery notes</button></div>
+      <div class="trainer-panel hidden"><strong>Trainer prompt</strong><p>Do not reveal the complete picture unless learners ask. Encourage follow-up questions such as “Can you show me an example?” and “How do you know?”</p></div>
+    </section>
+
+    <section class="page" id="page-rootcause">
+      <div class="page-heading"><div><div class="eyebrow">ACTIVITY 03 · INVESTIGATE</div><h1>Move from symptoms to root causes.</h1><p>Classify the observed issues, then investigate one problem using 5 Whys.</p></div><div class="time-pill">25 MIN</div></div>
+      <div class="panel"><div class="panel-head"><div><div class="panel-kicker">OBSERVED PAIN POINTS</div><h3>What is going wrong?</h3></div><span class="muted">Select a category for each</span></div><div id="painPointList" class="pain-list"></div></div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-kicker">5 WHYS INVESTIGATION</div><h3>Why are routine tickets slow to resolve?</h3>
+          <p class="muted small">Keep asking why until you reach a cause that can be investigated or changed.</p>
+          <div id="whyFields" class="why-fields"></div>
+        </div>
+        <div class="panel impact-panel">
+          <div class="panel-kicker">BUSINESS IMPACT</div><h3>What does this cost?</h3>
+          <label>Who is affected?<input id="impactWho" placeholder="e.g. employees and support engineers"></label>
+          <label>Operational impact<input id="impactOps" placeholder="e.g. longer resolution time"></label>
+          <label>Measure of success<input id="impactMeasure" placeholder="e.g. reduce repeat tickets"></label>
+          <div class="callout">A root-cause hypothesis is not a fact. Validate it with evidence and stakeholders.</div>
+        </div>
+      </div>
+      <div class="activity-footer"><span class="muted">Identify cause, evidence and business impact.</span><button class="secondary-btn" id="rootDone">Save analysis</button></div>
+      <div class="trainer-panel hidden"><strong>Trainer prompt</strong><p>Possible themes include fragmented knowledge, unclear ownership, manual routing and limited self-service. Ask learners what evidence would confirm each hypothesis.</p></div>
+    </section>
+
+    <section class="page" id="page-framing">
+      <div class="page-heading"><div><div class="eyebrow">ACTIVITY 04 · FRAME</div><h1>Challenge the request. Define the problem.</h1><p>Separate what the customer asked for from what the business needs.</p></div><div class="time-pill">20 MIN</div></div>
+      <div class="request-banner"><div class="quote-mark">“</div><div><span class="panel-kicker">CUSTOMER'S STATED REQUEST</span><h2>“Build an AI chatbot to resolve all employee IT issues.”</h2><p>Do not turn this sentence directly into a requirement.</p></div></div>
+      <div class="two-col framing-cols">
+        <div class="panel"><div class="panel-kicker">WHAT THE CUSTOMER SAYS</div><h3>Requested solution</h3><div class="statement-list"><div>Build a chatbot</div><div>Automate support</div><div>Use AI for resolution</div><div>Reduce support workload</div></div></div>
+        <div class="panel"><div class="panel-kicker">WHAT THE FDE MUST DISCOVER</div><h3>Underlying needs</h3><div class="statement-list discover-list"><div>Can employees find trusted answers?</div><div>Which issues are repetitive?</div><div>Where does ticket handling slow down?</div><div>What requires human expertise?</div></div></div>
+      </div>
+      <div class="panel problem-builder">
+        <div class="panel-kicker">WRITE THE PROBLEM STATEMENT</div><h3>Complete the FDE problem frame</h3>
+        <div class="problem-template">
+          <label><span>WHO</span><input id="problemWho" placeholder="Who experiences the problem?"></label>
+          <label><span>WHAT</span><input id="problemWhat" placeholder="What is the problem?"></label>
+          <label><span>WHY IT MATTERS</span><input id="problemWhy" placeholder="What is the impact?"></label>
+          <label><span>DESIRED OUTCOME</span><input id="problemOutcome" placeholder="What should improve?"></label>
+        </div>
+        <div class="generated-statement"><span>YOUR PROBLEM STATEMENT</span><p id="problemPreview">Your completed statement will appear here as you type.</p></div>
+      </div>
+      <div class="activity-footer"><span class="muted">Stay solution-neutral until the problem is validated.</span><button class="secondary-btn" id="framingDone">Save problem statement</button></div>
+      <div class="trainer-panel hidden"><strong>Trainer prompt</strong><p>Ask whether the problem is truly “no chatbot” or whether it is poor knowledge access, repetitive workload, routing friction, or a combination.</p></div>
+    </section>
+
+    <section class="page" id="page-requirements">
+      <div class="page-heading"><div><div class="eyebrow">ACTIVITY 05 · SPECIFY</div><h1>Turn findings into requirements.</h1><p>Map the user journey, then prioritise what the solution must do.</p></div><div class="time-pill">30 MIN</div></div>
+      <div class="panel journey-panel">
+        <div class="panel-head"><div><div class="panel-kicker">EMPLOYEE SUPPORT JOURNEY</div><h3>Where does friction occur?</h3></div><span class="muted">Select a stage to edit</span></div>
+        <div class="journey-steps" id="journeySteps">
+          <button class="journey-step selected" data-step="0"><span>01</span><b>Issue occurs</b><small>Employee needs help</small></button>
+          <button class="journey-step" data-step="1"><span>02</span><b>Search for help</b><small>Finds knowledge</small></button>
+          <button class="journey-step" data-step="2"><span>03</span><b>Raise ticket</b><small>Shares details</small></button>
+          <button class="journey-step" data-step="3"><span>04</span><b>Get support</b><small>Engineer investigates</small></button>
+          <button class="journey-step" data-step="4"><span>05</span><b>Resolve</b><small>Issue is closed</small></button>
+        </div>
+        <div class="journey-editor"><div><span class="panel-kicker">SELECTED JOURNEY STAGE</span><h3 id="journeyStageTitle">Issue occurs</h3></div><label>User action<input id="journeyAction" placeholder="What does the user do?"></label><label>Pain point<input id="journeyPain" placeholder="Where is the friction?"></label><label>Opportunity<input id="journeyOpportunity" placeholder="What could improve?"></label></div>
+      </div>
+      <div class="panel requirements-panel">
+        <div class="panel-head"><div><div class="panel-kicker">REQUIREMENTS BACKLOG</div><h3>Prioritise the first release</h3></div><span class="muted">Edit, add or remove</span></div>
+        <div class="table-scroll"><table><thead><tr><th>Requirement</th><th>Type</th><th>Priority</th><th></th></tr></thead><tbody id="requirementsBody"></tbody></table></div>
+        <div class="add-requirement"><input id="newRequirement" placeholder="Add a requirement..."><select id="newType"><option>Functional</option><option>Non-functional</option></select><select id="newPriority"><option>Must</option><option>Should</option><option>Could</option><option>Later</option></select><button class="small-primary" id="addRequirement">+ Add</button></div>
+      </div>
+      <div class="activity-footer"><span class="muted">Prioritise by user value, urgency, risk and effort.</span><button class="secondary-btn" id="requirementsDone">Save requirements</button></div>
+      <div class="trainer-panel hidden"><strong>Trainer prompt</strong><p>Challenge learners to explain why each requirement is Must, Should, Could or Later. Ask them to include non-functional needs such as security, availability and accessibility.</p></div>
+    </section>
+
+    <section class="page" id="page-mvp">
+      <div class="page-heading"><div><div class="eyebrow">ACTIVITY 06 · SCOPE & VALIDATE</div><h1>Define the smallest useful solution.</h1><p>Set boundaries, make assumptions visible and agree how success will be tested.</p></div><div class="time-pill">25 MIN</div></div>
+      <div class="two-col">
+        <div class="panel"><div class="panel-kicker">SCOPE BOUNDARIES</div><h3>What belongs in the first release?</h3>
+          <label>In scope<textarea id="scopeIn" rows="3" placeholder="Capabilities included in the MVP..."></textarea></label>
+          <label>Out of scope<textarea id="scopeOut" rows="3" placeholder="What will not be delivered now..."></textarea></label>
+        </div>
+        <div class="panel"><div class="panel-kicker">DELIVERY REALITY</div><h3>What must be true?</h3>
+          <label>Assumptions<textarea id="assumptions" rows="2" placeholder="e.g. approved knowledge articles are available..."></textarea></label>
+          <label>Constraints & dependencies<textarea id="constraints" rows="2" placeholder="e.g. identity integration, data access, security review..."></textarea></label>
+        </div>
+      </div>
+      <div class="panel mvp-panel"><div class="panel-head"><div><div class="panel-kicker">MVP FEATURE SELECTOR</div><h3>Choose the first-release capabilities</h3></div><span class="count-badge" id="mvpCount">0 selected</span></div><div id="mvpFeatures" class="mvp-features"></div></div>
+      <div class="panel acceptance-panel"><div class="panel-kicker">ACCEPTANCE CRITERIA</div><h3>How will you know it works?</h3><p class="muted small">Write observable, testable conditions for one key requirement.</p><label>Requirement<input id="acceptRequirement" value="Employee can search IT knowledge articles in natural language."></label><label>Acceptance criteria<textarea id="acceptCriteria" rows="3" placeholder="Given... When... Then..."></textarea></label></div>
+      <div class="activity-footer"><span class="muted">A useful MVP solves one real problem end-to-end.</span><button class="secondary-btn" id="mvpDone">Save MVP definition</button></div>
+      <div class="trainer-panel hidden"><strong>Trainer prompt</strong><p>Ask: What is the smallest testable outcome? Which capabilities can be deferred? What approvals or integrations could block delivery?</p></div>
+    </section>
+
+    <section class="page" id="page-summary">
+      <div class="page-heading"><div><div class="eyebrow">WORKSHOP OUTPUT · ENGINEERING READINESS</div><h1>Your customer discovery pack.</h1><p>Review the artefacts your team created. Export them for the next stage.</p></div><div class="time-pill">REVIEW</div></div>
+      <div class="summary-banner"><div class="summary-symbol">✓</div><div><strong>Discovery before delivery</strong><p>Your findings are ready to become the starting point for solution design and prototyping.</p></div></div>
+      <div class="summary-grid" id="summaryGrid"></div>
+      <div class="panel next-panel"><div><div class="panel-kicker">NEXT STEP</div><h2>From problem definition to prototype.</h2><p>Carry this discovery pack into Module 3: Rapid Prototyping & AI-Assisted Engineering.</p></div><div class="next-arrow">→</div></div>
+      <div class="export-actions"><button class="primary-btn" id="exportJson">Download discovery pack (.json) <span>↓</span></button><button class="secondary-btn" id="exportText">Download summary (.txt)</button><button class="secondary-btn" id="printSummary">Print / Save as PDF</button></div>
+      <div class="trainer-panel hidden"><strong>Trainer review checklist</strong><p>Check that the problem is evidence-based, stakeholders are represented, requirements are prioritised, scope is realistic and acceptance criteria are testable.</p></div>
+    </section>
+    <footer class="main-footer"><span>FDE DISCOVERY LAB <i>·</i> MODULE 02</span><span>Think clearly. Discover deeply. Frame precisely.</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
